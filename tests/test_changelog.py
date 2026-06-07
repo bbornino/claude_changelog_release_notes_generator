@@ -7,13 +7,11 @@ No real Anthropic API calls are made in any test.
 import json
 from pathlib import Path
 
-import pytest
 from fastapi import HTTPException
 from httpx import ASGITransport, AsyncClient
 
 from app.main import app
 from app.models.schemas import ChangelogResponse
-from tests.conftest import MOCK_RESPONSE
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 
