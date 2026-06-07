@@ -23,10 +23,11 @@ Every dev shop ships code. Almost none of them enjoy writing the changelog. This
 |---|---|
 | Language | Python 3.11+ |
 | API Framework | FastAPI |
+| ASGI Server | uvicorn |
 | AI Backend | Anthropic Claude API (`claude-sonnet-4-20250514`) |
 | Output Format | Markdown |
 | Env Management | `python-dotenv` |
-| Testing | `pytest` + `httpx` |
+| Testing | `pytest` + `pytest-asyncio` + `httpx` |
 | Linting | `ruff` |
 
 ---
@@ -34,22 +35,24 @@ Every dev shop ships code. Almost none of them enjoy writing the changelog. This
 ## Project Structure
 
 ```
-ai-changelog-generator/
+claude-changelog-release-notes-generator/
 ├── app/
 │   ├── __init__.py
-│   ├── main.py              # FastAPI app entrypoint
+│   ├── main.py                # FastAPI app, health check, logging setup
 │   ├── routers/
-│   │   └── changelog.py     # POST /generate endpoint
+│   │   └── changelog.py       # POST /generate/ endpoint
 │   ├── services/
-│   │   └── claude_service.py  # Anthropic API calls + prompt logic
+│   │   └── claude_service.py  # Anthropic API calls, async + lru_cache client
 │   ├── models/
-│   │   └── schemas.py       # Pydantic request/response models
+│   │   └── schemas.py         # Pydantic v2 request/response models
 │   └── prompts/
-│       └── templates.py     # Prompt templates by audience mode
+│       └── templates.py       # System prompt + per-audience instruction blocks
 ├── tests/
-│   ├── test_changelog.py
+│   ├── conftest.py            # Shared fixtures (mock_claude, async_client)
+│   ├── test_changelog.py      # 55 tests across 7 classes
 │   └── fixtures/
-│       └── sample_git_log.txt
+│       ├── sample_git_log.txt
+│       └── ...                # 15 additional commit-style fixture files
 ├── .env.example
 ├── .gitignore
 ├── CLAUDE.md
@@ -98,7 +101,7 @@ API docs available at: `http://localhost:8000/docs`
 
 ## API Usage
 
-### `POST /generate`
+### `POST /generate/`
 
 **Request body:**
 
@@ -114,13 +117,13 @@ API docs available at: `http://localhost:8000/docs`
 
 **Fields:**
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `git_log` | string | ✅ | Raw output from `git log --oneline` or similar |
-| `version` | string | ❌ | Version tag for the header (e.g. `v2.4.1`) |
-| `audience` | enum | ❌ | `developer` (default), `client`, or `executive` |
-| `tone_instructions` | string | ❌ | Optional freeform style/voice instructions |
-| `date` | string | ❌ | Release date (defaults to today) |
+| Field | Type | Required | Validation | Description |
+|---|---|---|---|---|
+| `git_log` | string | ✅ | min 10 chars | Raw output from `git log --oneline` or similar |
+| `version` | string | ❌ | — | Version tag for the header (e.g. `v2.4.1`) |
+| `audience` | enum | ❌ | `developer` \| `client` \| `executive` | Defaults to `developer` |
+| `tone_instructions` | string | ❌ | max 500 chars | Optional freeform style/voice instructions |
+| `date` | string | ❌ | — | ISO 8601 date string; defaults to today |
 
 **Response:**
 
@@ -171,12 +174,15 @@ git log v2.3.0..v2.4.1 --oneline
 pytest tests/ -v
 ```
 
-Tests cover:
-- Valid request → valid Markdown response
-- Missing `git_log` → 422 validation error
-- Empty `git_log` string → graceful error message
-- All three audience modes return distinct output shapes
-- Token usage is returned in every successful response
+55 tests across 7 classes — all Claude calls are mocked with `AsyncMock`, so no API key is required to run the suite:
+
+- **Happy path** — all three audience modes, optional fields, version echoing
+- **Input validation** — `min_length`, `max_length`, invalid enum values, null fields, extra fields
+- **Commit style chaos** — 16 fixture files covering conventional, emoji, ticket-prefix, all-caps, non-English, merge commits, WIP noise, and 120-commit large logs
+- **Prompt injection** — adversarial `git_log` and `tone_instructions` inputs
+- **Error handling** — 502 on `anthropic.APIError`, 500 on unexpected exceptions
+- **Response contract** — shape, types, and exact field echoing
+- **HTTP & routing** — method enforcement (405), unknown routes (404), wrong content-type
 
 ---
 
@@ -187,7 +193,7 @@ The prompt engineering in `app/prompts/templates.py` is intentional and worth re
 - **System prompt sets the persona**: "You are a senior technical writer who specializes in developer-facing release documentation."
 - **Audience mode injects a separate instruction block** rather than rewriting the whole prompt — this makes A/B testing tone easy.
 - **Commits are passed as a structured block** with a clear delimiter so the model doesn't confuse them with instructions.
-- **Output format is explicitly specified** in the prompt using a Markdown skeleton, reducing hallucinated structure.
+- **Output contract is enforced in the system prompt** — the model is explicitly told to return clean Markdown only, with no preamble, explanation, or code fences. No post-processing required.
 
 This is the kind of prompt design that scales: clear persona, structured input, explicit output contract, and modular tone injection.
 
