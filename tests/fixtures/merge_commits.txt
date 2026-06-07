@@ -1,0 +1,11 @@
+a1b2c3d Merge branch 'feature/dark-mode' into main
+e4f5a6b Merge pull request #42 from octocat/fix-login
+c7d8e9f Merge remote-tracking branch 'origin/main' into feature/csv-export
+1a2b3c4 Merge branch 'release/2.4.1' into main
+5d6e7f8 Merge branch 'hotfix/timezone-bug' into main
+9a0b1c2 Merge pull request #88 from jsmith/chore/upgrade-django
+3d4e5f6 feat: add two-factor authentication
+7a8b9c0 Merge branch 'feature/2fa' into main
+1b2c3d4 fix: prevent duplicate submissions
+5e6f7a8 Merge pull request #104 from org/BREAKING-api-v2
+9b0c1d2 Merge branch 'main' into develop

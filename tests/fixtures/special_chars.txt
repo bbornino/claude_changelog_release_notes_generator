@@ -1,0 +1,12 @@
+a1b2c3d fix: escape `<script>` tags in user-generated content renderer
+e4f5a6b feat: support & in company names (e.g. "Johnson & Johnson")
+c7d8e9f fix: handle % encoding in redirect URLs (/search?q=hello%20world)
+1a2b3c4 feat: add → arrow in breadcrumb navigation (Home → Settings → Profile)
+5d6e7f8 fix: unescape HTML entities &amp; &lt; &gt; &quot; in email templates
+9a0b1c2 feat: allow ' single quotes in product names (e.g. "O'Brien's Pub")
+3d4e5f6 fix: null byte \x00 no longer crashes the PDF parser
+7a8b9c0 feat: support emoji in display names 🎉🚀💡
+1b2c3d4 fix: curly quotes " " ' ' now normalize to straight quotes in API output
+5e6f7a8 chore: sanitize input containing "><img src=x onerror=alert(1)>
+9b0c1d2 fix: line endings CRLF (\r\n) now normalized to LF (\n) on Windows uploads
+3e4f5a6 feat: Japanese product names now display correctly (例: 製品名)

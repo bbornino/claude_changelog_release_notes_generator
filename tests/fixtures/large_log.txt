@@ -1,0 +1,120 @@
+a1b2c3d feat: add dark mode toggle to user settings panel
+e4f5a6b fix: resolve login redirect loop on session timeout
+7c8d9e0 perf: reduce homepage bundle size by 34% via code splitting
+f1a2b3c feat(auth): add OAuth2 login via Google
+4d5e6f7 chore(deps): bump requests from 2.28.0 to 2.31.0
+8a9b0c1 refactor(api): extract pagination logic into shared utility
+2d3e4f5 docs(api): document rate limiting headers and retry behavior
+6a7b8c9 test(auth): add edge case coverage for token expiry
+0d1e2f3 ✨ implement CSV export for all report types
+4a5b6c7 🐛 fix timezone offset bug in scheduled email delivery
+8d9e0f1 BREAKING CHANGE: rename /api/v1/users to /api/v2/members
+2a3b4c5 chore: upgrade Django from 4.1 to 4.2 LTS
+6d7e8f9 feat: add two-factor authentication via TOTP
+0a1b2c3 fix: prevent duplicate form submissions on slow connections
+5e6f7a8 PROJ-1042 add webhook support for Stripe payment events
+9b0c1d2 ⚡️ add database index on user.last_login — query time down 60%
+3f4a5b6 refactor: move session management into dedicated middleware
+7c8d9e1 docs: update API reference for v2 authentication endpoints
+b2c3d4e test: add integration tests for CSV export pipeline
+f6a7b8c fix(ui): correct z-index overlap on modal dialogs
+1d2e3f4 feat(notifications): add in-app notification bell with unread count
+5a6b7c8 🔧 upgrade node from 18 to 20 LTS
+9e0f1a2 fix(notifications): mark-all-read now correctly flushes cache
+3b4c5d6 perf(db): batch insert reduced write latency by 70%
+7f8a9b0 [JIRA-204] improve homepage load performance via lazy loading
+c1d2e3f chore(deps): bump pillow from 9.5.0 to 10.2.0
+4b5c6d7 refactor(auth): consolidate token validation into single service
+8e9f0a1 docs: add OpenAPI examples for all request/response shapes
+2c3d4e5 test: expand unit coverage for report aggregation functions
+6f7a8b9 ✨ add role-based access control to admin dashboard
+0b1c2d3 🐛 fix null pointer in payment processing module
+4e5f6a7 feat: implement cursor-based pagination on /api/v2/members
+8c9d0e1 GH-512: fix CRLF line ending normalization on Windows uploads
+2f3a4b5 chore: remove deprecated payment gateway integration
+6e7f8a9 perf: cache report aggregation results in Redis with 5-minute TTL
+0c1d2e3 Merge branch 'feature/dark-mode' into main
+5b6c7d8 refactor: replace raw SQL strings with parameterized queries throughout
+9f0a1b2 docs(auth): document OAuth2 flow with sequence diagram
+3c4d5e6 test(payments): add regression tests for duplicate submission guard
+7b8c9d0 💥 BREAKING: remove /api/v0 legacy endpoints after 18-month deprecation
+b0c1d2e fix: mobile nav menu closes correctly after route change
+f4a5b6c feat: add CSV download for audit log entries
+1e2f3a4 PROJ-988 fix login redirect loop on session timeout
+5c6d7e8 ⚡️ replace ORM aggregation with raw SQL window functions on reports
+9a0b1c2 chore: enable strict type checking across entire codebase
+3e4f5a6 Merge pull request #42 from octocat/fix-login-timeout
+7d8e9f0 refactor(db): migrate from raw psycopg2 to SQLAlchemy 2.0 async
+b1c2d3e docs: add CONTRIBUTING.md with branching and PR conventions
+f5a6b7c test: add smoke test asserting app starts without errors
+1f2a3b4 🐛 fix email digest sending duplicate messages on worker restart
+5d6e7f8 feat(search): add full-text search across all report fields
+9c0d1e2 [JIRA-211] add CSV export to reports page
+3a4b5c6 chore(deps): bump cryptography from 41.0.0 to 42.0.4 (CVE-2023-49083)
+7e8f9a0 perf: defer non-critical JS bundles to improve FCP by 800ms
+b2c3d4f Merge branch 'release/2.4.1' into main
+f6a7b8d refactor: split monolithic views.py into per-resource modules
+1a2b3c5 docs: document environment variable schema in .env.example
+5e6f7a9 test(search): verify full-text search returns ranked results
+9b0c1d3 fix: password reset link expires correctly after 24 hours
+3f4a5b7 ✨ add Slack webhook notification on deployment completion
+7c8d9e2 chore: configure ruff and enforce on CI
+b3c4d5e perf(cache): add cache-control headers to static asset responses
+f7a8b9c feat: allow users to set preferred language in account settings
+1b2c3d5 GH-498: upgrade Django to 4.2 LTS
+5f6a7b8 fix(api): return 404 instead of 500 when resource not found
+9d0e1f2 Merge branch 'hotfix/timezone-bug' into main
+3b4c5d7 refactor: extract email templating into dedicated service module
+7f8a9b1 docs: add architecture overview diagram to README
+b4c5d6e test: add contract tests for all ToolParam schema definitions
+f8a9b0c 🔥 remove feature flag scaffolding for retired A/B test
+1c2d3e5 feat: add export-to-PDF for invoice history
+5a6b7c9 PROJ-1055 implement TOTP two-factor authentication
+9f0a1b3 fix: correct DST offset calculation in timezone selector
+3c4d5e7 chore(deps): bump urllib3 from 1.26.14 to 2.0.7 (CVE-2023-45803)
+7a8b9c1 perf: add composite index on (user_id, created_at) — list queries 3x faster
+b5c6d7e Merge pull request #88 from jsmith/chore/upgrade-django
+f9a0b1c refactor(notifications): decouple delivery channel from notification model
+1d2e3f6 docs(notifications): document push notification payload schema
+5b6c7d9 test: add load test baseline for /api/reports/summary at 500 RPS
+9e0f1a3 fix(payments): idempotency key now correctly scoped per user session
+3d4e5f7 ✨ add Stripe billing portal link to account settings page
+7b8c9d1 feat: surface last-login timestamp in user profile API response
+b6c7d8e WIP: payment flow refactor — do not merge
+f0a1b2c fix: search no longer returns soft-deleted records
+1e2f3a5 [JIRA-220] fix mobile nav menu closing on route change
+5c6d7e9 chore: set up pre-commit hooks for ruff and mypy
+9a0b1c3 Merge branch 'feature/2fa' into main
+3e4f5a7 perf: lazy-load user avatar images with IntersectionObserver
+7d8e9f1 refactor: replace home-grown retry logic with tenacity library
+b7c8d9e docs: update changelog format to Conventional Commits
+f1a2b3d test(api): add tests for 401 and 403 response codes on all endpoints
+1f2a3b5 fix(ui): date picker now respects user locale for first day of week
+5d6e7f9 feat: add bulk-delete action to admin member list
+9c0d1e3 PROJ-1100 BREAKING: API v1 → v2 full migration cutover
+3a4b5c7 chore: archive unused feature flag configuration keys
+7e8f9a1 ⚡️ replace synchronous webhook dispatch with async task queue
+b8c9d0e Merge pull request #104 from org/BREAKING-api-v2-cutover
+f2a3b4c refactor(search): move Elasticsearch client init to startup event
+1a2b3c6 docs: add per-endpoint rate limit documentation to API reference
+5e6f7a0 test: snapshot test for dark mode CSS variable output
+9b0c1d4 fix: handle empty string gracefully in full-text search query parser
+3f4a5b8 feat(admin): add impersonation tool for customer support workflows
+7c8d9e3 chore(deps): bump fastapi from 0.103.0 to 0.115.0
+b9c0d1e perf: replace Python-level aggregation loop with PostgreSQL GROUP BY
+f3a4b5c Merge branch 'main' into develop
+1b2c3d6 refactor: centralize error response shape across all API handlers
+5f6a7b9 docs: add runbook for on-call database failover procedure
+9d0e1f3 test(admin): verify impersonation is audit-logged on every use
+3b4c5d8 fix(search): stemming now handles plural forms correctly in English
+7f8a9b2 ✨ add user-facing changelog page surfacing release notes
+b0c1d2f feat: expose /api/v2/members cursor pagination to frontend
+f4a5b6d chore: migrate CI from CircleCI to GitHub Actions
+1e2f3a6 perf(search): add trigram index on display_name for LIKE queries
+5c6d7e0 Merge pull request #121 from org/feat/changelog-page
+9a0b1c4 fix: avatar upload now rejects files over 5MB with clear error message
+3e4f5a8 refactor(payments): extract Stripe webhook handler into standalone service
+7d8e9f2 docs(admin): document impersonation policy and audit log schema
+b1c2d3f test: add regression test for password reset link expiry edge case
+f5a6b7d feat: add /api/v2/health/ready endpoint for Kubernetes readiness probe
+1f2a3b6 chore: clean up 14 TODO comments with resolutions or issues filed

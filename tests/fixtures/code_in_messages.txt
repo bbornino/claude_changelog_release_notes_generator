@@ -1,0 +1,10 @@
+a1b2c3d fix: replace forEach() with map() in utils/dataTransform.js for immutability
+e4f5a6b refactor: move <Button> component from /pages to /components/ui
+c7d8e9f fix: utils.formatDate() now returns ISO 8601 instead of locale string
+1a2b3c4 feat: add @cached_property decorator to UserProfile.display_name
+5d6e7f8 fix: SQL injection in raw f"SELECT * FROM users WHERE id={user_id}" — parameterized
+9a0b1c2 refactor: replace if/elif chain with match/case (Python 3.10+)
+3d4e5f6 fix: TypeError: 'NoneType' object is not subscriptable in cart.py line 84
+7a8b9c0 feat: add __repr__ and __str__ to all model classes
+1b2c3d4 fix: CSS .nav-item:hover::after pseudo-element z-index conflict
+5e6f7a8 chore: remove console.log() calls left in production bundle

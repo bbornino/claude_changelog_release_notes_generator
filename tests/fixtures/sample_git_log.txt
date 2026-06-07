@@ -1,0 +1,15 @@
+a1b2c3d feat: add dark mode toggle to user settings
+e4f5a6b fix: resolve login redirect loop on session timeout
+c7d8e9f perf: reduce homepage bundle size by 34% via code splitting
+1a2b3c4 feat: implement CSV export for all report types
+5d6e7f8 fix: correct timezone offset bug in scheduled email delivery
+9a0b1c2 chore: upgrade Django from 4.1 to 4.2 LTS
+3d4e5f6 feat: add two-factor authentication via TOTP
+7a8b9c0 fix: prevent duplicate submissions on slow connections
+1b2c3d4 perf: add database index on user.last_login — query time down 60%
+5e6f7a8 BREAKING CHANGE: rename /api/v1/users to /api/v2/members
+9b0c1d2 chore: remove deprecated payment gateway integration
+3e4f5a6 fix: mobile nav menu closes correctly after route change
+b4c5d6e feat: add webhook support for Stripe payment events
+7f8a9b0 docs: update API reference for v2 auth endpoints
+c1d2e3f test: add integration tests for CSV export pipeline

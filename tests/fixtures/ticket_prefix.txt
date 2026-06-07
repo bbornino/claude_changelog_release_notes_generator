@@ -1,0 +1,12 @@
+a1b2c3d PROJ-1042 add dark mode toggle to user settings
+e4f5a6b PROJ-988 fix login redirect loop on timeout
+c7d8e9f [JIRA-204] improve homepage load performance
+1a2b3c4 [JIRA-211] add CSV export to reports page
+5d6e7f8 GH-512: fix timezone bug in email delivery
+9a0b1c2 GH-498: upgrade Django to 4.2 LTS
+3d4e5f6 PROJ-1055 implement TOTP two-factor auth
+7a8b9c0 #881 prevent duplicate submissions
+1b2c3d4 #876 add DB index, improves query time 60%
+5e6f7a8 PROJ-1100 BREAKING: API v1 → v2 migration
+9b0c1d2 PROJ-1101 remove old payment gateway code
+3e4f5a6 [JIRA-220] fix mobile nav menu

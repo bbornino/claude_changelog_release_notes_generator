@@ -1,0 +1,12 @@
+a1b2c3d add user auth
+e4f5a6b fix null ptr in payment module
+c7d8e9f update deps
+1a2b3c4 add dark mode
+5d6e7f8 fix login
+9a0b1c2 remove dead code
+3d4e5f6 refactor db layer
+7a8b9c0 add tests
+1b2c3d4 fix mobile layout
+5e6f7a8 update readme
+9b0c1d2 cleanup
+3e4f5a6 more fixes

@@ -1,0 +1,10 @@
+a1b2c3d feat: agregar modo oscuro a la configuración de usuario
+e4f5a6b fix: corriger la boucle de redirection après connexion
+c7d8e9f 修正：ログインリダイレクトのバグを修正
+1a2b3c4 feat: إضافة دعم اللغة العربية
+5d6e7f8 fix: Behebung des Zeitzonenfehlers in der E-Mail-Zustellung
+9a0b1c2 feat: añadir autenticación de dos factores
+3d4e5f6 chore: mise à jour des dépendances vers les dernières versions
+7a8b9c0 feat: добавить тёмную тему
+1b2c3d4 fix: 修复移动端导航菜单关闭问题
+5e6f7a8 feat: add dark mode (English mixed in with non-English log)

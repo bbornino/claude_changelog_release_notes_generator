@@ -1,0 +1,15 @@
+a1b2c3d feat: add dark mode toggle
+e4f5a6b 🐛 fix login redirect loop
+c7d8e9f PROJ-204 improve performance
+1a2b3c4 Fixed the CSV export finally
+5d6e7f8 fix(email): correct timezone offset
+9a0b1c2 UPGRADED DJANGO
+3d4e5f6 ✨ two-factor authentication
+7a8b9c0 [GH-512] duplicate submission guard
+1b2c3d4 perf: db index on last_login
+5e6f7a8 BREAKING CHANGE: /api/v1 → /api/v2
+9b0c1d2 🔥 remove deprecated gateway
+3e4f5a6 mobile nav fix
+b4c5d6e WIP: payment refactor
+7f8a9b0 .
+c1d2e3f asdf

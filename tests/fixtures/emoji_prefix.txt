@@ -1,0 +1,14 @@
+a1b2c3d ✨ add dark mode toggle
+e4f5a6b 🐛 fix login redirect loop
+c7d8e9f ⚡️ reduce bundle size 34%
+1a2b3c4 ✨ implement CSV export
+5d6e7f8 🐛 fix timezone offset in email scheduler
+9a0b1c2 🔧 upgrade Django 4.1 → 4.2
+3d4e5f6 ✨ add two-factor authentication
+7a8b9c0 🐛 prevent duplicate form submissions
+1b2c3d4 ⚡️ add DB index on user.last_login
+5e6f7a8 💥 BREAKING: rename /api/v1/users → /api/v2/members
+9b0c1d2 🔥 remove deprecated payment gateway
+3e4f5a6 🐛 mobile nav closes after route change
+b4c5d6e 📝 update API docs
+7f8a9b0 🚀 deploy v2.4.1 to production

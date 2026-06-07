@@ -1,0 +1,14 @@
+a1b2c3d Added user profile photo upload
+e4f5a6b Fixed the broken search results on mobile
+c7d8e9f Made the dashboard load faster
+1a2b3c4 New export button in the reports section
+5d6e7f8 The dropdown wasn't closing. Now it does.
+9a0b1c2 Updated all the old library versions
+3d4e5f6 Rewrote the payment flow from scratch
+7a8b9c0 Got rid of that annoying popup on login
+1b2c3d4 Performance improvements
+5e6f7a8 Fixed stuff
+9b0c1d2 More bug fixes
+3e4f5a6 Various improvements and updates
+b4c5d6e Changes per client feedback
+7f8a9b0 Addressed review comments

@@ -1,0 +1,9 @@
+a1b2c3d Revert "feat: add dark mode toggle"
+e4f5a6b Revert "fix: resolve login redirect loop"
+c7d8e9f feat: add dark mode toggle (re-implementation)
+1a2b3c4 Revert commit 5d6e7f8
+5d6e7f8 fix: correct timezone offset bug
+9a0b1c2 Revert "perf: reduce bundle size" — caused Safari regression
+3d4e5f6 Revert "BREAKING: rename /api/v1 to /api/v2" — rollback for hotfix
+7a8b9c0 fix: restore /api/v1 compatibility shim
+1b2c3d4 This reverts commit 3d4e5f6abc1234567
