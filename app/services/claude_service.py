@@ -6,6 +6,7 @@ app/prompts/templates.py; schemas live in app/models/schemas.py.
 """
 
 import asyncio
+import functools
 import logging
 import os
 
@@ -17,9 +18,18 @@ from app.prompts.templates import build_system_prompt, build_user_message
 
 logger = logging.getLogger(__name__)
 
-# Instantiated once at module load — not re-created on every request.
-# api_key falls back to the ANTHROPIC_API_KEY env var if the argument is None.
-_client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+
+@functools.lru_cache(maxsize=1)
+def _get_client() -> anthropic.Anthropic:
+    """Return the shared Anthropic client, created on first call.
+
+    Deferred until call time so that load_dotenv() in main.py has already
+    run before ANTHROPIC_API_KEY is read from the environment.
+
+    Returns:
+        A cached Anthropic client instance.
+    """
+    return anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 
 
 async def generate_changelog(request: ChangelogRequest) -> ChangelogResponse:
@@ -44,7 +54,7 @@ async def generate_changelog(request: ChangelogRequest) -> ChangelogResponse:
     max_tokens = int(os.getenv("MAX_TOKENS", "1024"))
 
     def _call_api() -> anthropic.types.Message:
-        return _client.messages.create(
+        return _get_client().messages.create(
             model=model,
             max_tokens=max_tokens,
             system=system_prompt,
